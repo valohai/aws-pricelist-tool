@@ -1,5 +1,4 @@
 import fnmatch
-import itertools
 import json
 import os
 import time
@@ -91,7 +90,7 @@ def get_first_dict_value(d):
 
 
 def wildcard_filter(values, patterns):
-    return itertools.chain(*((value for value in values if fnmatch.fnmatch(value, pattern)) for pattern in patterns))
+    return (value for value in values if wildcard_match(value, patterns))
 
 
 def wildcard_match(value, patterns):

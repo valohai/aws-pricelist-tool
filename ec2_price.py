@@ -17,15 +17,17 @@ def get_instance_on_demand_prices(region, os='Linux', current_only=False):
         if product.get('productFamily') != 'Compute Instance':
             continue
         attrs = product['attributes']
-        if attrs['tenancy'] == 'Host':
+        if 'instanceType' not in attrs:  # e.g. the free trial pseudo-product
             continue
-        if attrs['operatingSystem'] != os:
+        if attrs.get('tenancy') != 'Shared':  # Shared/Dedicated/Host
             continue
-        if attrs['preInstalledSw'] != 'NA':
+        if attrs.get('operatingSystem') != os:
             continue
-        if attrs['capacitystatus'] != 'Used':  # AllocatedCapacityReservation//UnusedCapacityReservation/Used
+        if attrs.get('preInstalledSw') != 'NA':
             continue
-        if current_only and attrs['currentGeneration'] == 'No':
+        if attrs.get('capacitystatus') != 'Used':  # AllocatedCapacityReservation/UnusedCapacityReservation/Used
+            continue
+        if current_only and attrs.get('currentGeneration') == 'No':
             continue
 
         price_terms = plist['terms']['OnDemand'][pid]
