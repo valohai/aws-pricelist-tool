@@ -47,7 +47,7 @@ def format_data(format, data):
 
         colormap = sns.light_palette("orange", as_cmap=True)
         s = df.style.background_gradient(cmap=colormap).set_properties(**{'text-align': 'right'})
-        print(s.render(na_rep='-'))
+        print(s.format(na_rep='-').to_html())
     elif format == 'csv':
         print(df.to_csv(na_rep='-'))
 

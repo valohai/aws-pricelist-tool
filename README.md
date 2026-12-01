@@ -9,5 +9,5 @@ Examples
 * Get spot prices for all GPU/deep learning instance types in all EU regions:
 
     ```
-    $ python ec2_price.py -r 'eu-*' -t 'g*' -t 'p*' --current-only --format=html > derp.html
+    $ uv run ec2_price.py -r 'eu-*' -t 'g*' -t 'p*' --current-only --format=html > derp.html
     ```
